@@ -99,17 +99,32 @@ class MockReceiver extends BeaconReceiver {
 - Consider state persistence between tests
 
 ## Running Tests
+
+**Important**: Beacon uses a monorepo structure. Tests must be run from the `core/` directory.
+
+From core directory:
 ```bash
 cd core
 flutter test
 ```
 
+From root directory:
+```bash
+# Use the helper script
+./test-all.sh
+
+# Or run directly
+cd core && flutter test
+```
+
 For specific test files:
 ```bash
+cd core
 flutter test test/beacon_test.dart
 ```
 
 With coverage:
 ```bash
+cd core
 flutter test --coverage
 ```

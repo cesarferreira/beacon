@@ -179,11 +179,19 @@ Beacon.attach(MyCustomReceiver());
 
 ## 🧪 **Testing**
 
-Run the following command to test the library:
+Run tests from the `core/` directory:
 
 ```bash
-flutter test
+cd core && flutter test
 ```
+
+Or use the convenience script from the root:
+
+```bash
+./test-all.sh
+```
+
+For detailed testing documentation, see [TESTING.md](TESTING.md).
 
 Example unit test for `Beacon`:
 
