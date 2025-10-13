@@ -11,13 +11,13 @@ dependencies:
   flutter:
     sdk: flutter
   beacon:
-    path: ../core
+    path: ../../packages/core
   beacon_firebase:
-    path: ../integrations/beacon_firebase
+    path: ../../integrations/beacon_firebase
   beacon_mixpanel:
-    path: ../integrations/beacon_mixpanel
+    path: ../../integrations/beacon_mixpanel
   beacon_amplitude:
-    path: ../integrations/beacon_amplitude
+    path: ../../integrations/beacon_amplitude
 
 flutter:
   uses-material-design: true

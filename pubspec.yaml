@@ -7,8 +7,8 @@ environment:
   sdk: ^3.9.0
 
 workspace:
-  - core
-  - example
+  - apps/example
+  - packages/core
   - integrations/beacon_amplitude
   - integrations/beacon_firebase
   - integrations/beacon_mixpanel

@@ -1,11 +1,9 @@
 name: beacon_workspace
 
 packages:
-  - core
-  - example
-  - integrations/*
-  - packages/*
   - apps/*
+  - packages/*
+  - integrations/*
 
 command:
   bootstrap:

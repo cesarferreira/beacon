@@ -6,14 +6,14 @@ homepage: https://github.com/cesarferreira/pulse
 resolution: workspace
 
 environment:
-  sdk: ^3.5.4
+  sdk: ^3.9.0
   flutter: ">=1.17.0"
 
 dependencies:
   flutter:
     sdk: flutter
   beacon:
-    path: ../../core
+    path: ../../packages/core
   firebase_analytics: ^11.3.3
 
 dev_dependencies:
