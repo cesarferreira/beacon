@@ -1,7 +1,7 @@
 name: beacon_firebase
 description: Firebase Analytics integration package for Beacon analytics library.
 version: 0.0.1
-homepage: https://github.com/cesarferreira/pulse
+homepage: https://github.com/cesarferreira/beacon
 
 resolution: workspace
 

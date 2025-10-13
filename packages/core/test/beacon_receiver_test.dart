@@ -2,7 +2,7 @@ import 'package:beacon/beacon_receiver.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Mock implementation of BeaconReceiver for testing
-class MockPulseReceiver extends BeaconReceiver {
+class MockBeaconReceiver extends BeaconReceiver {
   bool wasInitialized = false;
   bool wasShutdown = false;
   List<String> processedEvents = [];
@@ -32,11 +32,11 @@ class MockPulseReceiver extends BeaconReceiver {
 }
 
 void main() {
-  group('PulseReceiver', () {
-    late MockPulseReceiver receiver;
+  group('BeaconReceiver', () {
+    late MockBeaconReceiver receiver;
 
     setUp(() {
-      receiver = MockPulseReceiver();
+      receiver = MockBeaconReceiver();
     });
 
     test('initialize() should mark receiver as initialized', () {
@@ -70,7 +70,7 @@ void main() {
       expect(receiver.processedEvents, ['test_event1', 'test_event2']);
       expect(receiver.processedParams, [
         {'key1': 'value1'},
-        {'key2': 'value2'}
+        {'key2': 'value2'},
       ]);
     });
   });

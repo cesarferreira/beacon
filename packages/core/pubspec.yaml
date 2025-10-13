@@ -1,7 +1,7 @@
 name: beacon
 description: A lightweight and extensible analytics event management library for Flutter.
 version: 0.0.1
-homepage: https://github.com/cesarferreira/pulse
+homepage: https://github.com/cesarferreira/beacon
 
 resolution: workspace
 

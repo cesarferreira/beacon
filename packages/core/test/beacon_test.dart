@@ -32,7 +32,7 @@ class MockReceiver extends BeaconReceiver {
 }
 
 void main() {
-  group('Pulse', () {
+  group('Beacon', () {
     late MockReceiver mockReceiver;
     late MockReceiver mockReceiver2;
 
@@ -59,7 +59,7 @@ void main() {
 
       expect(mockReceiver.receivedEvents, ['test_event']);
       expect(mockReceiver.receivedParams, [
-        {'key': 'value'}
+        {'key': 'value'},
       ]);
     });
 
@@ -177,10 +177,7 @@ void main() {
     test('emit() should handle very large parameter maps', () {
       Beacon.attach(mockReceiver);
 
-      final largeParams = Map.fromIterables(
-        List.generate(100, (i) => 'key_$i'),
-        List.generate(100, (i) => 'value_$i'),
-      );
+      final largeParams = Map.fromIterables(List.generate(100, (i) => 'key_$i'), List.generate(100, (i) => 'value_$i'));
 
       Beacon.emit('test_event', params: largeParams);
 
@@ -191,8 +188,8 @@ void main() {
     // Clean up after each test
     tearDown(() {
       Beacon.shutdown();
-      // Reset the singleton instance (you'll need to add this method to Pulse)
-      // Pulse.reset();
+      // Reset the singleton instance (you'll need to add this method to Beacon)
+      // Beacon.reset();
     });
   });
 }
