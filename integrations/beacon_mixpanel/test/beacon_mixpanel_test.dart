@@ -71,7 +71,9 @@ void main() {
 
       receiver.onEvent(eventName, eventParams);
 
-      verify(mockMixpanel.track(eventName, properties: expectedParams)).called(1);
+      verify(
+        mockMixpanel.track(eventName, properties: expectedParams),
+      ).called(1);
     });
 
     test('event parameters override default parameters', () {
@@ -87,11 +89,15 @@ void main() {
 
       receiver.onEvent(eventName, eventParams);
 
-      verify(mockMixpanel.track(eventName, properties: expectedParams)).called(1);
+      verify(
+        mockMixpanel.track(eventName, properties: expectedParams),
+      ).called(1);
     });
 
     test('onEvent handles tracking errors gracefully', () {
-      when(mockMixpanel.track(any, properties: anyNamed('properties'))).thenThrow(Exception('Tracking error'));
+      when(
+        mockMixpanel.track(any, properties: anyNamed('properties')),
+      ).thenThrow(Exception('Tracking error'));
 
       expect(
         () => receiver.onEvent('test_event', {'key': 'value'}),
@@ -100,10 +106,7 @@ void main() {
     });
 
     test('onEvent with null default parameters works correctly', () {
-      receiver = MixpanelReceiver(
-        mixpanel: mockMixpanel,
-        defaultParams: null,
-      );
+      receiver = MixpanelReceiver(mixpanel: mockMixpanel, defaultParams: null);
 
       const eventName = 'test_event';
       final params = {'key': 'value'};
@@ -118,9 +121,15 @@ void main() {
       receiver.onEvent('event2', {'param2': 'value2'});
       receiver.onEvent('event3', {'param3': 'value3'});
 
-      verify(mockMixpanel.track('event1', properties: {'param1': 'value1'})).called(1);
-      verify(mockMixpanel.track('event2', properties: {'param2': 'value2'})).called(1);
-      verify(mockMixpanel.track('event3', properties: {'param3': 'value3'})).called(1);
+      verify(
+        mockMixpanel.track('event1', properties: {'param1': 'value1'}),
+      ).called(1);
+      verify(
+        mockMixpanel.track('event2', properties: {'param2': 'value2'}),
+      ).called(1);
+      verify(
+        mockMixpanel.track('event3', properties: {'param3': 'value3'}),
+      ).called(1);
     });
 
     test('receiver lifecycle works correctly', () {

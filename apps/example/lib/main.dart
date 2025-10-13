@@ -38,7 +38,10 @@ class ExampleHomePage extends StatelessWidget {
               onPressed: () {
                 Beacon.emit(
                   'button_pressed',
-                  params: {'timestampMs': DateTime.now().millisecondsSinceEpoch, 'screen': 'home'},
+                  params: {
+                    'timestampMs': DateTime.now().millisecondsSinceEpoch,
+                    'screen': 'home',
+                  },
                 );
               },
               child: const Text('Emit Event'),

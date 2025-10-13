@@ -29,13 +29,8 @@ import 'package:mockito/mockito.dart' as _i1;
 // ignore_for_file: invalid_use_of_internal_member
 
 class _FakeConfiguration_0 extends _i1.SmartFake implements _i2.Configuration {
-  _FakeConfiguration_0(
-    Object parent,
-    Invocation parentInvocation,
-  ) : super(
-          parent,
-          parentInvocation,
-        );
+  _FakeConfiguration_0(Object parent, Invocation parentInvocation)
+    : super(parent, parentInvocation);
 }
 
 /// A class which mocks [Amplitude].
@@ -47,54 +42,44 @@ class MockAmplitude extends _i1.Mock implements _i3.Amplitude {
   }
 
   @override
-  _i2.Configuration get configuration => (super.noSuchMethod(
-        Invocation.getter(#configuration),
-        returnValue: _FakeConfiguration_0(
-          this,
-          Invocation.getter(#configuration),
-        ),
-      ) as _i2.Configuration);
+  _i2.Configuration get configuration =>
+      (super.noSuchMethod(
+            Invocation.getter(#configuration),
+            returnValue: _FakeConfiguration_0(
+              this,
+              Invocation.getter(#configuration),
+            ),
+          )
+          as _i2.Configuration);
 
   @override
-  _i4.Future<bool> get isBuilt => (super.noSuchMethod(
-        Invocation.getter(#isBuilt),
-        returnValue: _i4.Future<bool>.value(false),
-      ) as _i4.Future<bool>);
+  _i4.Future<bool> get isBuilt =>
+      (super.noSuchMethod(
+            Invocation.getter(#isBuilt),
+            returnValue: _i4.Future<bool>.value(false),
+          )
+          as _i4.Future<bool>);
 
   @override
   set configuration(_i2.Configuration? value) => super.noSuchMethod(
-        Invocation.setter(
-          #configuration,
-          value,
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.setter(#configuration, value),
+    returnValueForMissingStub: null,
+  );
 
   @override
   set isBuilt(_i4.Future<bool>? value) => super.noSuchMethod(
-        Invocation.setter(
-          #isBuilt,
-          value,
-        ),
-        returnValueForMissingStub: null,
-      );
+    Invocation.setter(#isBuilt, value),
+    returnValueForMissingStub: null,
+  );
 
   @override
-  _i4.Future<void> track(
-    _i5.BaseEvent? event, [
-    _i6.EventOptions? options,
-  ]) =>
+  _i4.Future<void> track(_i5.BaseEvent? event, [_i6.EventOptions? options]) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #track,
-          [
-            event,
-            options,
-          ],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#track, [event, options]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<void> identify(
@@ -102,16 +87,11 @@ class MockAmplitude extends _i1.Mock implements _i3.Amplitude {
     _i6.EventOptions? options,
   ]) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #identify,
-          [
-            identify,
-            options,
-          ],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#identify, [identify, options]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<void> groupIdentify(
@@ -121,18 +101,16 @@ class MockAmplitude extends _i1.Mock implements _i3.Amplitude {
     _i6.EventOptions? options,
   ]) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #groupIdentify,
-          [
-            groupType,
-            groupName,
-            identify,
-            options,
-          ],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#groupIdentify, [
+              groupType,
+              groupName,
+              identify,
+              options,
+            ]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
   _i4.Future<void> setGroup(
@@ -141,109 +119,87 @@ class MockAmplitude extends _i1.Mock implements _i3.Amplitude {
     _i6.EventOptions? options,
   ]) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #setGroup,
-          [
-            groupType,
-            groupName,
-            options,
-          ],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#setGroup, [groupType, groupName, options]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<void> revenue(
-    _i8.Revenue? revenue, [
-    _i6.EventOptions? options,
-  ]) =>
+  _i4.Future<void> revenue(_i8.Revenue? revenue, [_i6.EventOptions? options]) =>
       (super.noSuchMethod(
-        Invocation.method(
-          #revenue,
-          [
-            revenue,
-            options,
-          ],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+            Invocation.method(#revenue, [revenue, options]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<String?> getUserId() => (super.noSuchMethod(
-        Invocation.method(
-          #getUserId,
-          [],
-        ),
-        returnValue: _i4.Future<String?>.value(),
-      ) as _i4.Future<String?>);
+  _i4.Future<String?> getUserId() =>
+      (super.noSuchMethod(
+            Invocation.method(#getUserId, []),
+            returnValue: _i4.Future<String?>.value(),
+          )
+          as _i4.Future<String?>);
 
   @override
-  _i4.Future<void> setUserId(String? userId) => (super.noSuchMethod(
-        Invocation.method(
-          #setUserId,
-          [userId],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> setUserId(String? userId) =>
+      (super.noSuchMethod(
+            Invocation.method(#setUserId, [userId]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<String?> getDeviceId() => (super.noSuchMethod(
-        Invocation.method(
-          #getDeviceId,
-          [],
-        ),
-        returnValue: _i4.Future<String?>.value(),
-      ) as _i4.Future<String?>);
+  _i4.Future<String?> getDeviceId() =>
+      (super.noSuchMethod(
+            Invocation.method(#getDeviceId, []),
+            returnValue: _i4.Future<String?>.value(),
+          )
+          as _i4.Future<String?>);
 
   @override
-  _i4.Future<void> setDeviceId(String? deviceId) => (super.noSuchMethod(
-        Invocation.method(
-          #setDeviceId,
-          [deviceId],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> setDeviceId(String? deviceId) =>
+      (super.noSuchMethod(
+            Invocation.method(#setDeviceId, [deviceId]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<int?> getSessionId() => (super.noSuchMethod(
-        Invocation.method(
-          #getSessionId,
-          [],
-        ),
-        returnValue: _i4.Future<int?>.value(),
-      ) as _i4.Future<int?>);
+  _i4.Future<int?> getSessionId() =>
+      (super.noSuchMethod(
+            Invocation.method(#getSessionId, []),
+            returnValue: _i4.Future<int?>.value(),
+          )
+          as _i4.Future<int?>);
 
   @override
-  _i4.Future<void> setOptOut(bool? enabled) => (super.noSuchMethod(
-        Invocation.method(
-          #setOptOut,
-          [enabled],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> setOptOut(bool? enabled) =>
+      (super.noSuchMethod(
+            Invocation.method(#setOptOut, [enabled]),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<void> reset() => (super.noSuchMethod(
-        Invocation.method(
-          #reset,
-          [],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> reset() =>
+      (super.noSuchMethod(
+            Invocation.method(#reset, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 
   @override
-  _i4.Future<void> flush() => (super.noSuchMethod(
-        Invocation.method(
-          #flush,
-          [],
-        ),
-        returnValue: _i4.Future<void>.value(),
-        returnValueForMissingStub: _i4.Future<void>.value(),
-      ) as _i4.Future<void>);
+  _i4.Future<void> flush() =>
+      (super.noSuchMethod(
+            Invocation.method(#flush, []),
+            returnValue: _i4.Future<void>.value(),
+            returnValueForMissingStub: _i4.Future<void>.value(),
+          )
+          as _i4.Future<void>);
 }

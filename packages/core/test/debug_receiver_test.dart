@@ -49,7 +49,10 @@ void main() {
       };
 
       // Should not throw
-      expect(() => receiver.onEvent('complex_event', complexParams), returnsNormally);
+      expect(
+        () => receiver.onEvent('complex_event', complexParams),
+        returnsNormally,
+      );
     });
 
     test('onEvent() should handle special characters in event names', () {
@@ -73,9 +76,15 @@ void main() {
     });
 
     test('onEvent() should handle very large parameter maps', () {
-      final largeParams = Map.fromIterables(List.generate(100, (i) => 'key_$i'), List.generate(100, (i) => 'value_$i'));
+      final largeParams = Map.fromIterables(
+        List.generate(100, (i) => 'key_$i'),
+        List.generate(100, (i) => 'value_$i'),
+      );
 
-      expect(() => receiver.onEvent('large_event', largeParams), returnsNormally);
+      expect(
+        () => receiver.onEvent('large_event', largeParams),
+        returnsNormally,
+      );
     });
 
     test('should work through full lifecycle', () {

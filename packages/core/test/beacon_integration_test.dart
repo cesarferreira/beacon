@@ -57,29 +57,45 @@ void main() {
       final debugReceiver = DebugReceiver();
 
       Beacon.attach(debugReceiver);
-      expect(() => Beacon.emit('test_event', params: {'key': 'value'}), returnsNormally);
+      expect(
+        () => Beacon.emit('test_event', params: {'key': 'value'}),
+        returnsNormally,
+      );
     });
 
     test('should handle receiver with default parameters', () {
-      final receiver = AdvancedMockReceiver(defaultParams: {'app_version': '1.0.0', 'platform': 'test'});
+      final receiver = AdvancedMockReceiver(
+        defaultParams: {'app_version': '1.0.0', 'platform': 'test'},
+      );
 
       Beacon.attach(receiver);
       Beacon.emit('user_action', params: {'action': 'click'});
 
-      expect(receiver.receivedParams[0], {'app_version': '1.0.0', 'platform': 'test', 'action': 'click'});
+      expect(receiver.receivedParams[0], {
+        'app_version': '1.0.0',
+        'platform': 'test',
+        'action': 'click',
+      });
     });
 
     test('should override default params with event params', () {
-      final receiver = AdvancedMockReceiver(defaultParams: {'platform': 'default', 'version': '1.0'});
+      final receiver = AdvancedMockReceiver(
+        defaultParams: {'platform': 'default', 'version': '1.0'},
+      );
 
       Beacon.attach(receiver);
       Beacon.emit('event', params: {'platform': 'override'});
 
-      expect(receiver.receivedParams[0], {'platform': 'override', 'version': '1.0'});
+      expect(receiver.receivedParams[0], {
+        'platform': 'override',
+        'version': '1.0',
+      });
     });
 
     test('should handle receiver with custom filter', () {
-      final receiver = AdvancedMockReceiver(eventFilter: (name) => !name.startsWith('debug_'));
+      final receiver = AdvancedMockReceiver(
+        eventFilter: (name) => !name.startsWith('debug_'),
+      );
 
       Beacon.attach(receiver);
 
@@ -91,9 +107,13 @@ void main() {
     });
 
     test('should handle multiple receivers with different filters', () {
-      final analyticsReceiver = AdvancedMockReceiver(eventFilter: (name) => name.startsWith('analytics_'));
+      final analyticsReceiver = AdvancedMockReceiver(
+        eventFilter: (name) => name.startsWith('analytics_'),
+      );
 
-      final debugReceiver = AdvancedMockReceiver(eventFilter: (name) => name.startsWith('debug_'));
+      final debugReceiver = AdvancedMockReceiver(
+        eventFilter: (name) => name.startsWith('debug_'),
+      );
 
       Beacon.attach(analyticsReceiver);
       Beacon.attach(debugReceiver);
@@ -194,7 +214,15 @@ void main() {
       final receiver = AdvancedMockReceiver();
       Beacon.attach(receiver);
 
-      final edgeCases = ['', ' ', '   ', '🎉', '测试', 'event\nwith\nnewlines', 'a' * 1000];
+      final edgeCases = [
+        '',
+        ' ',
+        '   ',
+        '🎉',
+        '测试',
+        'event\nwith\nnewlines',
+        'a' * 1000,
+      ];
 
       for (final eventName in edgeCases) {
         Beacon.emit(eventName);

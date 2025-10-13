@@ -103,7 +103,10 @@ void main() {
 
     test('should handle event emission before any receivers attached', () {
       // Should not throw even if no receivers are attached
-      expect(() => Beacon.emit('orphan_event', params: {'key': 'value'}), returnsNormally);
+      expect(
+        () => Beacon.emit('orphan_event', params: {'key': 'value'}),
+        returnsNormally,
+      );
     });
 
     test('should handle empty event name', () {
@@ -177,7 +180,10 @@ void main() {
     test('emit() should handle very large parameter maps', () {
       Beacon.attach(mockReceiver);
 
-      final largeParams = Map.fromIterables(List.generate(100, (i) => 'key_$i'), List.generate(100, (i) => 'value_$i'));
+      final largeParams = Map.fromIterables(
+        List.generate(100, (i) => 'key_$i'),
+        List.generate(100, (i) => 'value_$i'),
+      );
 
       Beacon.emit('test_event', params: largeParams);
 
