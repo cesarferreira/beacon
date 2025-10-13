@@ -3,6 +3,8 @@ description: A lightweight and extensible analytics event management library for
 version: 0.0.1
 homepage: https://github.com/cesarferreira/pulse
 
+resolution: workspace
+
 environment:
   sdk: ^3.5.4
   flutter: ">=1.17.0"

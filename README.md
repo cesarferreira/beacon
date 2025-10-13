@@ -241,15 +241,50 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 ---
 
+## 🛠 **Development**
+
+Beacon uses [Melos](https://melos.invertase.dev/) to manage the monorepo structure.
+
+### Setup
+
+```bash
+# Install Melos globally (one time)
+dart pub global activate melos
+
+# Bootstrap all packages (get dependencies, link packages)
+melos bootstrap
+```
+
+### Common Commands
+
+```bash
+# Run all tests in parallel
+melos run test:parallel
+
+# Run all quality checks (format, analyze, test)
+melos run check
+
+# Analyze all packages
+melos run analyze
+
+# Format all code
+melos run format
+```
+
+See [TESTING.md](./TESTING.md) for more details on testing and available commands.
+
+---
+
 ## 🙌 **Contributing**
 
 We welcome contributions! Here's how you can help:
 
 1. Fork the repository.
 2. Create a feature branch: `git checkout -b feature-name`.
-3. Commit your changes: `git commit -m 'Add new feature'`.
-4. Push to the branch: `git push origin feature-name`.
-5. Open a pull request.
+3. Make your changes and run quality checks: `melos run check`.
+4. Commit your changes: `git commit -m 'Add new feature'`.
+5. Push to the branch: `git push origin feature-name`.
+6. Open a pull request.
 
 ---
 

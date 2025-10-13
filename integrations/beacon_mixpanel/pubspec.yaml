@@ -1,0 +1,27 @@
+name: beacon_mixpanel
+description: Mixpanel integration package for Beacon analytics library.
+version: 0.0.1
+homepage: https://github.com/cesarferreira/pulse
+
+resolution: workspace
+
+environment:
+  sdk: ^3.5.4
+  flutter: ">=1.17.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  beacon:
+    path: ../../core
+  mixpanel_flutter: ^2.4.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  mockito: ^5.4.4
+  build_runner: ^2.4.9
+
+flutter:
+

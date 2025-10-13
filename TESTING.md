@@ -1,8 +1,61 @@
 # Beacon Testing Overview
 
+## Running Tests with Melos
+
+Beacon uses [Melos](https://melos.invertase.dev/) to manage the monorepo structure.
+
+### Quick Start
+
+```bash
+# Install Melos globally (one time)
+dart pub global activate melos
+
+# Bootstrap all packages (get dependencies, link packages)
+melos bootstrap
+
+# Run all tests in parallel (fastest!)
+melos run test:parallel
+
+# Run all tests sequentially
+melos run test
+
+# Run all quality checks (format, analyze, test)
+melos run check
+```
+
+### Available Commands
+
+```bash
+# Testing
+melos run test                # Run tests in all packages
+melos run test:parallel       # Run tests in parallel (faster!)
+melos run test:coverage       # Run tests with coverage
+
+# Code Quality
+melos run analyze             # Analyze all packages
+melos run format              # Format all code
+melos run format:check        # Check formatting without changes
+melos run fix                 # Apply automated fixes
+melos run check               # Run all quality checks
+
+# Dependencies
+melos bootstrap               # Get dependencies for all packages
+melos run get                 # Run pub get in all packages
+melos run outdated            # Check for outdated dependencies
+
+# Build
+melos run build:runner        # Generate code (mocks, etc.)
+melos run clean               # Clean all packages
+
+# Selective execution
+melos run test --scope="beacon_*"     # Run tests only in integration packages
+melos run test --scope="core"         # Run tests only in core package
+melos run test --ignore="beacon_amplitude"  # Run tests excluding amplitude
+```
+
 ## Test Suite Status
 
-✅ **All 42 tests passing**
+✅ **All 83 tests passing** (42 core + 41 integrations)
 
 ## Test Files
 

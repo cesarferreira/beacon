@@ -1,0 +1,24 @@
+name: beacon_example
+description: Example app demonstrating Beacon usage
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  beacon:
+    path: ../core
+  beacon_firebase:
+    path: ../integrations/beacon_firebase
+  beacon_mixpanel:
+    path: ../integrations/beacon_mixpanel
+  beacon_amplitude:
+    path: ../integrations/beacon_amplitude
+
+flutter:
+  uses-material-design: true
+

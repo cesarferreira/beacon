@@ -1,0 +1,38 @@
+name: beacon_workspace
+
+packages:
+  - core
+  - example
+  - integrations/*
+  - packages/*
+  - apps/*
+
+command:
+  bootstrap:
+    runPubGetInParallel: true
+
+scripts:
+  test:
+    exec: flutter test
+    description: Run tests in all packages
+    packageFilters:
+      dirExists: test
+
+  test:parallel:
+    exec: flutter test
+    description: Run tests in parallel
+    concurrency: 4
+    packageFilters:
+      dirExists: test
+
+  analyze:
+    exec: flutter analyze
+    description: Analyze all packages
+
+  format:
+    exec: dart format . --set-exit-if-changed
+    description: Format all Dart files
+
+  clean:
+    exec: flutter clean
+    description: Clean all packages

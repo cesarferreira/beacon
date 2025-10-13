@@ -1,0 +1,17 @@
+name: beacon_workspace
+description: Beacon analytics library monorepo workspace
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+workspace:
+  - core
+  - example
+  - integrations/beacon_amplitude
+  - integrations/beacon_firebase
+  - integrations/beacon_mixpanel
+
+dev_dependencies:
+  melos: ^7.1.1
