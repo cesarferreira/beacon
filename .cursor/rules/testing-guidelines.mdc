@@ -1,0 +1,115 @@
+---
+globs: *_test.dart
+---
+# Testing Guidelines for Beacon
+
+## Test File Organization
+- Test files should mirror the structure of the `lib/` directory
+- Use the `_test.dart` suffix (e.g., `beacon_test.dart` for `beacon.dart`)
+- Place tests in the `test/` directory of the appropriate package
+
+## Test Structure Pattern
+
+Follow the structure used in [beacon_test.dart](mdc:core/test/beacon_test.dart):
+
+```dart
+void main() {
+  group('ClassName', () {
+    late MockClass mockInstance;
+    
+    setUp(() {
+      mockInstance = MockClass();
+    });
+    
+    test('should describe expected behavior', () {
+      // Arrange
+      // Act
+      // Assert
+    });
+    
+    tearDown(() {
+      // Clean up
+    });
+  });
+}
+```
+
+## Mock Receivers
+
+Create mock receivers by extending `BeaconReceiver`:
+
+```dart
+class MockReceiver extends BeaconReceiver {
+  bool wasInitialized = false;
+  bool wasShutdown = false;
+  List<String> receivedEvents = [];
+  List<Map<String, dynamic>> receivedParams = [];
+  
+  @override
+  void initialize() => wasInitialized = true;
+  
+  @override
+  void shutdown() => wasShutdown = true;
+  
+  @override
+  void onEvent(String eventName, Map<String, dynamic> params) {
+    receivedEvents.add(eventName);
+    receivedParams.add(params);
+  }
+}
+```
+
+## What to Test
+
+### For Beacon Core
+1. Singleton pattern behavior
+2. Receiver registration and initialization
+3. Event emission to all registered receivers
+4. Event filtering via `shouldProcess()`
+5. Multiple receivers handling
+6. Null parameter handling
+7. Shutdown behavior
+
+### For Receivers
+1. Initialization logic
+2. Shutdown logic
+3. Event filtering (`shouldProcess`)
+4. Event handling (`onEvent`)
+5. Default parameter merging
+6. Error handling
+7. Edge cases (null values, empty strings, etc.)
+
+## Test Naming
+- Use descriptive test names: `should [expected behavior] when [condition]`
+- Or: `[method]() should [expected behavior]`
+- Examples:
+  - `'should be a singleton'`
+  - `'emit() should send events to registered receivers'`
+  - `'emit() should respect shouldProcess filter'`
+
+## Assertions
+- Use specific matchers (`equals`, `contains`, `isTrue`, `isFalse`)
+- Test both positive and negative cases
+- Verify side effects (initialization, shutdown)
+- Check list contents when testing multiple events
+
+## Clean Up
+- Always include `tearDown()` to clean up state
+- Call `Beacon.shutdown()` in tearDown to reset receivers
+- Consider state persistence between tests
+
+## Running Tests
+```bash
+cd core
+flutter test
+```
+
+For specific test files:
+```bash
+flutter test test/beacon_test.dart
+```
+
+With coverage:
+```bash
+flutter test --coverage
+```

@@ -1,0 +1,123 @@
+---
+description: API design principles and patterns for Beacon
+---
+# API Design Principles
+
+## Core Design Philosophy
+
+Beacon follows these design principles:
+
+1. **Simplicity**: The API should be intuitive and easy to use
+2. **Extensibility**: Support custom receivers without modifying core code
+3. **Non-blocking**: Analytics should never block the main thread or impact app performance
+4. **Flexibility**: Support multiple analytics platforms simultaneously
+5. **Type Safety**: Leverage Dart's type system for compile-time safety
+
+## Singleton Pattern
+
+The [Beacon](mdc:core/lib/beacon.dart) class uses a singleton to ensure:
+- Single source of truth for registered receivers
+- Global access without dependency injection boilerplate
+- State persistence across the app lifecycle
+
+```dart
+// Factory constructor returns the same instance
+factory Beacon() => _instance;
+
+// Static methods provide clean API
+Beacon.attach(receiver);
+Beacon.emit('event_name', params: {...});
+```
+
+## Method Naming
+
+- `attach()` instead of `register()` - More intuitive for adding receivers
+- `emit()` instead of `track()` or `log()` - Platform-agnostic terminology
+- `shutdown()` instead of `dispose()` - Clear lifecycle management
+
+## Parameter Design
+
+### Event Parameters
+```dart
+Beacon.emit('event_name', params: {'key': 'value'});
+```
+- Events use named parameter `params` (optional)
+- Parameters are `Map<String, dynamic>` for maximum flexibility
+- Null params default to empty map (no null checks needed in receivers)
+
+### Receiver Configuration
+- Required parameters first (like SDK instances)
+- Optional configuration via named parameters
+- Support for `defaultParams` that merge with every event
+- Custom filtering via `shouldProcess()` override
+
+## Interface Design
+
+### BeaconReceiver Interface
+
+The [BeaconReceiver](mdc:core/lib/beacon_receiver.dart) abstract class provides:
+- Default implementations for lifecycle methods (no-op if not needed)
+- Clear separation of concerns:
+  - `initialize()` - Setup
+  - `shutdown()` - Cleanup
+  - `shouldProcess()` - Filtering
+  - `onEvent()` - Processing
+
+### Why Abstract Class vs Protocol/Interface
+- Allows default implementations (fewer required overrides)
+- Can't instantiate directly (must implement in subclass)
+- Clear contract for all receivers
+
+## Error Handling Philosophy
+
+1. **Core Library**: Minimal error handling, trust receivers
+2. **Receivers**: Catch errors internally, never throw to caller
+3. **Logging**: Use debug prints or platform logging
+4. **Graceful Degradation**: One failing receiver shouldn't break others
+
+## Async Considerations
+
+- Core methods are synchronous for simplicity
+- Receivers can use async internally but must return synchronously
+- Platform SDKs typically handle async operations internally
+- No need for `await` at the call site keeps API simple
+
+## Breaking Changes
+
+When considering API changes:
+1. Maintain backward compatibility when possible
+2. Deprecate before removing
+3. Document migration paths
+4. Use semantic versioning
+5. Update all integration packages
+
+## Adding New Core Methods
+
+Before adding methods to [Beacon](mdc:core/lib/beacon.dart):
+1. Consider if it can be done via a receiver instead
+2. Ensure it fits the simple API philosophy
+3. Add comprehensive tests
+4. Update documentation
+5. Consider impact on all integrations
+
+## Code Examples in Docs
+
+- Include practical examples in README
+- Show common use cases
+- Demonstrate best practices
+- Keep examples up-to-date with API changes
+- Reference [README.md](mdc:README.md) for format
+
+## Type Safety
+
+- Use strong types where possible
+- Avoid `dynamic` except in event parameters (necessary for flexibility)
+- Leverage Dart's null safety
+- Make nullability explicit (`?` and `!`)
+
+## Performance Considerations
+
+- Keep emit() lightweight (fast iteration over receivers)
+- No blocking operations in core library
+- Receivers responsible for their own performance
+- Consider using compute() for heavy processing in receivers

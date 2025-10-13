@@ -1,0 +1,139 @@
+---
+description: Guidelines for creating and maintaining integration packages
+---
+# Integration Package Guidelines
+
+Integration packages extend Beacon with platform-specific analytics receivers (Mixpanel, Firebase, Amplitude, etc.).
+
+## Package Structure
+
+Each integration package should follow this structure:
+```
+integrations/beacon_yourplatform/
+├── lib/
+│   └── beacon_yourplatform.dart    # Main receiver implementation
+├── test/
+│   └── beacon_yourplatform_test.dart
+├── pubspec.yaml
+├── README.md
+├── CHANGELOG.md
+└── LICENSE
+```
+
+## Naming Convention
+- Package name: `beacon_[platform]` (e.g., `beacon_mixpanel`)
+- Main class: `[Platform]Receiver` (e.g., `MixpanelReceiver`)
+- Repository: Keep in `integrations/` directory
+
+## Dependencies
+
+### pubspec.yaml
+```yaml
+name: beacon_yourplatform
+dependencies:
+  flutter:
+    sdk: flutter
+  beacon:
+    path: ../../core  # Reference core package
+  platform_sdk: ^x.x.x  # The platform's SDK
+```
+
+## Implementation Requirements
+
+1. **Implement BeaconReceiver**: Must implement all methods from [BeaconReceiver](mdc:core/lib/beacon_receiver.dart)
+
+2. **Constructor Parameters**:
+   - Required: Platform SDK instance
+   - Optional: `defaultParams` for parameters to add to every event
+   - Optional: Custom filters or configuration
+
+3. **Default Parameters**: Support merging default parameters with event parameters
+
+4. **Error Handling**: Catch and log errors gracefully without breaking the analytics flow
+
+5. **Documentation**: Include clear setup instructions in README
+
+## Example Structure
+
+```dart
+import 'package:beacon/beacon_receiver.dart';
+import 'package:platform_sdk/platform_sdk.dart';
+
+class YourPlatformReceiver implements BeaconReceiver {
+  final PlatformSDK sdk;
+  final Map<String, dynamic>? defaultParams;
+  
+  YourPlatformReceiver({
+    required this.sdk,
+    this.defaultParams,
+  });
+  
+  @override
+  void initialize() {
+    // Setup logic
+  }
+  
+  @override
+  void shutdown() {
+    // Cleanup logic
+  }
+  
+  @override
+  bool shouldProcess(String eventName) {
+    // Filtering logic (return true to process all by default)
+    return true;
+  }
+  
+  @override
+  void onEvent(String eventName, Map<String, dynamic> params) {
+    final mergedParams = {
+      ...?defaultParams,
+      ...params,
+    };
+    sdk.track(eventName, mergedParams);
+  }
+}
+```
+
+## README Template
+
+Each integration package should have a README with:
+1. Quick setup instructions
+2. Platform SDK initialization
+3. Beacon registration example
+4. Configuration options
+5. Common use cases
+6. Links to platform documentation
+
+## Testing
+
+1. Mock the platform SDK
+2. Test receiver lifecycle (initialize, shutdown)
+3. Test event tracking with various parameter combinations
+4. Test default parameter merging
+5. Test filtering logic
+6. Test error scenarios
+
+## Publishing
+
+- Update CHANGELOG.md with version changes
+- Use semantic versioning
+- Ensure all tests pass
+- Update README with any breaking changes
+- Tag releases appropriately
+
+## Existing Integrations
+
+Reference implementations:
+- **Mixpanel**: [integrations/beacon_mixpanel/](mdc:integrations/beacon_mixpanel/)
+- **Firebase**: [integrations/beacon_firebase/](mdc:integrations/beacon_firebase/)
+- **Amplitude**: [integrations/beacon_amplitude/](mdc:integrations/beacon_amplitude/)
+
+## Best Practices
+
+1. Keep integration packages lightweight
+2. Don't add unnecessary dependencies
+3. Let the platform SDK handle retry logic and queuing
+4. Document any platform-specific limitations
+5. Provide sensible defaults
+6. Make configuration optional when possible

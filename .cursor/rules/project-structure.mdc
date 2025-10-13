@@ -1,0 +1,48 @@
+---
+alwaysApply: true
+---
+# Beacon Project Structure
+
+Beacon is a lightweight and extensible Flutter library for managing and logging analytics events.
+
+## Project Organization
+
+### Core Library
+- **Location**: [core/](mdc:core/)
+- **Main entry point**: [core/lib/beacon.dart](mdc:core/lib/beacon.dart) - Singleton class managing all receivers
+- **Receiver interface**: [core/lib/beacon_receiver.dart](mdc:core/lib/beacon_receiver.dart) - Abstract class for implementing receivers
+- **Built-in receivers**: [core/lib/receivers/](mdc:core/lib/receivers/)
+  - [debug_receiver.dart](mdc:core/lib/receivers/debug_receiver.dart) - Console logging receiver
+
+### Integration Packages
+- **Mixpanel**: [integrations/beacon_mixpanel/](mdc:integrations/beacon_mixpanel/)
+- **Firebase**: [integrations/beacon_firebase/](mdc:integrations/beacon_firebase/)
+- **Amplitude**: [integrations/beacon_amplitude/](mdc:integrations/beacon_amplitude/)
+
+### Tests
+- **Core tests**: [core/test/](mdc:core/test/)
+  - [beacon_test.dart](mdc:core/test/beacon_test.dart) - Main Beacon class tests
+  - [beacon_receiver_test.dart](mdc:core/test/beacon_receiver_test.dart) - Receiver interface tests
+
+### Example
+- **Demo app**: [example/](mdc:example/) - Shows practical usage of Beacon
+
+## Key Concepts
+
+### Beacon Singleton
+The [Beacon](mdc:core/lib/beacon.dart) class uses a singleton pattern with three main methods:
+- `attach(BeaconReceiver)` - Register a new analytics receiver
+- `emit(String, {Map<String, dynamic>?})` - Log events to all receivers
+- `shutdown()` - Clean up all receivers
+
+### Receiver Pattern
+All receivers must implement [BeaconReceiver](mdc:core/lib/beacon_receiver.dart):
+- `initialize()` - Set up the receiver
+- `shutdown()` - Clean up resources
+- `shouldProcess(String)` - Filter which events to process
+- `onEvent(String, Map<String, dynamic>)` - Handle the analytics event
+
+## Development Workflow
+- Run tests: `flutter test` in the `core/` directory
+- Each integration package is independent with its own pubspec.yaml
+- Follow the receiver pattern for all new analytics integrations

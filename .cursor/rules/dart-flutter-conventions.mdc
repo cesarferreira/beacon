@@ -1,0 +1,44 @@
+---
+globs: *.dart
+---
+# Dart & Flutter Conventions for Beacon
+
+## Code Style
+- Follow Dart's official style guide
+- Use `flutter_lints` package (already configured in [core/pubspec.yaml](mdc:core/pubspec.yaml))
+- Prefer `const` constructors when possible
+- Use named parameters for optional parameters
+
+## Import Ordering
+1. Dart SDK imports (`dart:...`)
+2. Flutter SDK imports (`package:flutter/...`)
+3. Package imports (`package:beacon/...` and other packages)
+4. Relative imports
+
+## Documentation
+- Use `///` for public API documentation
+- Include examples in doc comments for main classes and methods
+- Keep doc comments concise but informative
+
+## Testing
+- Create test files with `_test.dart` suffix in the `test/` directory
+- Use `flutter_test` package for testing
+- Mock receivers by extending `BeaconReceiver` (see [beacon_test.dart](mdc:core/test/beacon_test.dart) for examples)
+- Always include `setUp()` and `tearDown()` in test groups
+- Test file structure should mirror the lib structure
+
+## Naming Conventions
+- Classes: PascalCase (e.g., `MixpanelReceiver`)
+- Methods/variables: camelCase (e.g., `shouldProcess`)
+- Private members: prefix with underscore (e.g., `_receivers`)
+- Constants: lowerCamelCase or SCREAMING_SNAKE_CASE for static const
+
+## Error Handling
+- Use nullable types (`?`) appropriately
+- Provide default values for optional parameters
+- Handle null parameters gracefully (e.g., `params ?? {}` in [beacon.dart](mdc:core/lib/beacon.dart))
+
+## Async Operations
+- While receivers process events synchronously, integration implementations may use async operations
+- Use `async`/`await` in integration packages when calling platform APIs
+- Keep the core library lightweight and non-blocking
