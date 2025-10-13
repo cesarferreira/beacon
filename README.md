@@ -35,11 +35,11 @@
 
 ### Installation
 
-Add `beacon` and any integration you need to your `pubspec.yaml` file:
+Add `beacon_core` and any integration you need to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  beacon: ^1.0.0
+  beacon_core: ^1.0.0
   beacon_amplitude: ^1.0.0   # or beacon_mixpanel / beacon_firebase
 ```
 
@@ -55,8 +55,8 @@ Get up and running in seconds—similar to Android's Timber:
 
 ```dart
 import 'package:flutter/material.dart';
-import 'package:beacon/beacon.dart';
-import 'package:beacon/receivers/debug_receiver.dart';
+import 'package:beacon_core/beacon.dart';
+import 'package:beacon_core/receivers/debug_receiver.dart';
 
 void main() {
   // Plant a debug receiver
@@ -96,7 +96,7 @@ class MyApp extends StatelessWidget {
 ### Step 1: Import Beacon
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 ```
 
 ### Step 2: Register Analytics Receivers
@@ -106,7 +106,7 @@ Add your desired analytics platforms during app initialization.
 #### Only Amplitude
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 import 'package:beacon_amplitude/beacon_amplitude.dart';
 import 'package:amplitude_flutter/amplitude.dart';
 
@@ -128,7 +128,7 @@ void main() async {
 #### Only Mixpanel
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 import 'package:beacon_mixpanel/beacon_mixpanel.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
@@ -149,7 +149,7 @@ void main() async {
 #### Only Firebase Analytics
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 import 'package:beacon_firebase/beacon_firebase.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
@@ -173,8 +173,8 @@ You can attach several receivers at once; Beacon forwards every event to all of 
 
 ```dart
 import 'package:flutter/widgets.dart';
-import 'package:beacon/beacon.dart';
-import 'package:beacon/receivers/debug_receiver.dart';
+import 'package:beacon_core/beacon.dart';
+import 'package:beacon_core/receivers/debug_receiver.dart';
 import 'package:beacon_mixpanel/beacon_mixpanel.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 

@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  beacon:
+  beacon_core:
     path: ../../packages/core
   beacon_firebase:
     path: ../../integrations/beacon_firebase

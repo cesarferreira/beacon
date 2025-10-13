@@ -1,4 +1,4 @@
-import 'package:beacon/beacon_receiver.dart';
+import 'package:beacon_core/beacon_receiver.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 
 /// A Beacon receiver that forwards events to Firebase Analytics.
@@ -23,10 +23,7 @@ class FirebaseReceiver implements BeaconReceiver {
   ///
   /// [analytics] is the initialized FirebaseAnalytics instance.
   /// [defaultParams] are optional parameters that will be merged with every event.
-  FirebaseReceiver({
-    required this.analytics,
-    this.defaultParams,
-  });
+  FirebaseReceiver({required this.analytics, this.defaultParams});
 
   @override
   void initialize() {
@@ -48,10 +45,7 @@ class FirebaseReceiver implements BeaconReceiver {
   void onEvent(String eventName, Map<String, dynamic> params) {
     try {
       // Merge default params with event params (event params take precedence)
-      final mergedParams = {
-        ...?defaultParams,
-        ...params,
-      };
+      final mergedParams = {...?defaultParams, ...params};
 
       // Sanitize event name for Firebase (replace spaces with underscores, lowercase)
       final sanitizedEventName = _sanitizeEventName(eventName);
@@ -60,10 +54,7 @@ class FirebaseReceiver implements BeaconReceiver {
       final firebaseParams = mergedParams.cast<String, Object>();
 
       // Log the event with Firebase Analytics
-      analytics.logEvent(
-        name: sanitizedEventName,
-        parameters: firebaseParams,
-      );
+      analytics.logEvent(name: sanitizedEventName, parameters: firebaseParams);
     } catch (e) {
       // Log error but don't throw to avoid breaking the analytics flow
       print('FirebaseReceiver error: $e');

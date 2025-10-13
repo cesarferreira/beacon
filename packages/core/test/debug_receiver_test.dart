@@ -1,4 +1,4 @@
-import 'package:beacon/receivers/debug_receiver.dart';
+import 'package:beacon_core/receivers/debug_receiver.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -73,10 +73,7 @@ void main() {
     });
 
     test('onEvent() should handle very large parameter maps', () {
-      final largeParams = Map.fromIterables(
-        List.generate(100, (i) => 'key_$i'),
-        List.generate(100, (i) => 'value_$i'),
-      );
+      final largeParams = Map.fromIterables(List.generate(100, (i) => 'key_$i'), List.generate(100, (i) => 'value_$i'));
 
       expect(() => receiver.onEvent('large_event', largeParams), returnsNormally);
     });

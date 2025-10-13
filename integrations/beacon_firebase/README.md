@@ -37,7 +37,7 @@ void main() async {
 Create a `FirebaseReceiver` and attach it to Beacon:
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 import 'package:beacon_firebase/beacon_firebase.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 

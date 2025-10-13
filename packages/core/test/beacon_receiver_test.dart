@@ -1,4 +1,4 @@
-import 'package:beacon/beacon_receiver.dart';
+import 'package:beacon_core/beacon_receiver.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Mock implementation of BeaconReceiver for testing

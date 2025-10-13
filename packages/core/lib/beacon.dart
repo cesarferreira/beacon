@@ -1,6 +1,6 @@
 library beacon;
 
-import 'package:beacon/beacon_receiver.dart';
+import 'package:beacon_core/beacon_receiver.dart';
 
 class Beacon {
   // Private static instance of Beacon

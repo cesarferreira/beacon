@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:beacon/beacon.dart';
-import 'package:beacon/receivers/debug_receiver.dart';
+import 'package:beacon_core/beacon.dart';
+import 'package:beacon_core/receivers/debug_receiver.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

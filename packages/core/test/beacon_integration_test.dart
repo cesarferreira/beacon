@@ -1,6 +1,6 @@
-import 'package:beacon/beacon.dart';
-import 'package:beacon/beacon_receiver.dart';
-import 'package:beacon/receivers/debug_receiver.dart';
+import 'package:beacon_core/beacon.dart';
+import 'package:beacon_core/beacon_receiver.dart';
+import 'package:beacon_core/receivers/debug_receiver.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // Advanced mock receiver with default parameters
@@ -13,10 +13,7 @@ class AdvancedMockReceiver extends BeaconReceiver {
   int initializeCount = 0;
   int shutdownCount = 0;
 
-  AdvancedMockReceiver({
-    this.defaultParams,
-    this.eventFilter,
-  });
+  AdvancedMockReceiver({this.defaultParams, this.eventFilter});
 
   @override
   void initialize() {
@@ -38,10 +35,7 @@ class AdvancedMockReceiver extends BeaconReceiver {
 
   @override
   void onEvent(String eventName, Map<String, dynamic> params) {
-    final mergedParams = {
-      ...?defaultParams,
-      ...params,
-    };
+    final mergedParams = {...?defaultParams, ...params};
     receivedEvents.add(eventName);
     receivedParams.add(mergedParams);
   }
@@ -67,38 +61,25 @@ void main() {
     });
 
     test('should handle receiver with default parameters', () {
-      final receiver = AdvancedMockReceiver(
-        defaultParams: {'app_version': '1.0.0', 'platform': 'test'},
-      );
+      final receiver = AdvancedMockReceiver(defaultParams: {'app_version': '1.0.0', 'platform': 'test'});
 
       Beacon.attach(receiver);
       Beacon.emit('user_action', params: {'action': 'click'});
 
-      expect(receiver.receivedParams[0], {
-        'app_version': '1.0.0',
-        'platform': 'test',
-        'action': 'click',
-      });
+      expect(receiver.receivedParams[0], {'app_version': '1.0.0', 'platform': 'test', 'action': 'click'});
     });
 
     test('should override default params with event params', () {
-      final receiver = AdvancedMockReceiver(
-        defaultParams: {'platform': 'default', 'version': '1.0'},
-      );
+      final receiver = AdvancedMockReceiver(defaultParams: {'platform': 'default', 'version': '1.0'});
 
       Beacon.attach(receiver);
       Beacon.emit('event', params: {'platform': 'override'});
 
-      expect(receiver.receivedParams[0], {
-        'platform': 'override',
-        'version': '1.0',
-      });
+      expect(receiver.receivedParams[0], {'platform': 'override', 'version': '1.0'});
     });
 
     test('should handle receiver with custom filter', () {
-      final receiver = AdvancedMockReceiver(
-        eventFilter: (name) => !name.startsWith('debug_'),
-      );
+      final receiver = AdvancedMockReceiver(eventFilter: (name) => !name.startsWith('debug_'));
 
       Beacon.attach(receiver);
 
@@ -110,13 +91,9 @@ void main() {
     });
 
     test('should handle multiple receivers with different filters', () {
-      final analyticsReceiver = AdvancedMockReceiver(
-        eventFilter: (name) => name.startsWith('analytics_'),
-      );
+      final analyticsReceiver = AdvancedMockReceiver(eventFilter: (name) => name.startsWith('analytics_'));
 
-      final debugReceiver = AdvancedMockReceiver(
-        eventFilter: (name) => name.startsWith('debug_'),
-      );
+      final debugReceiver = AdvancedMockReceiver(eventFilter: (name) => name.startsWith('debug_'));
 
       Beacon.attach(analyticsReceiver);
       Beacon.attach(debugReceiver);
@@ -145,18 +122,21 @@ void main() {
       final receiver = AdvancedMockReceiver();
       Beacon.attach(receiver);
 
-      Beacon.emit('mixed_types', params: {
-        'string': 'hello',
-        'int': 42,
-        'double': 3.14159,
-        'bool': true,
-        'null': null,
-        'list': [1, 2, 3],
-        'map': {'nested': 'value'},
-        'empty_string': '',
-        'zero': 0,
-        'false': false,
-      });
+      Beacon.emit(
+        'mixed_types',
+        params: {
+          'string': 'hello',
+          'int': 42,
+          'double': 3.14159,
+          'bool': true,
+          'null': null,
+          'list': [1, 2, 3],
+          'map': {'nested': 'value'},
+          'empty_string': '',
+          'zero': 0,
+          'false': false,
+        },
+      );
 
       expect(receiver.receivedParams[0]['string'], 'hello');
       expect(receiver.receivedParams[0]['int'], 42);
@@ -214,15 +194,7 @@ void main() {
       final receiver = AdvancedMockReceiver();
       Beacon.attach(receiver);
 
-      final edgeCases = [
-        '',
-        ' ',
-        '   ',
-        '🎉',
-        '测试',
-        'event\nwith\nnewlines',
-        'a' * 1000,
-      ];
+      final edgeCases = ['', ' ', '   ', '🎉', '测试', 'event\nwith\nnewlines', 'a' * 1000];
 
       for (final eventName in edgeCases) {
         Beacon.emit(eventName);
@@ -235,17 +207,18 @@ void main() {
       final receiver = AdvancedMockReceiver();
       Beacon.attach(receiver);
 
-      Beacon.emit('nested_event', params: {
-        'level1': {
-          'level2': {
-            'level3': {
-              'level4': {
-                'value': 'deep',
-              }
-            }
-          }
-        }
-      });
+      Beacon.emit(
+        'nested_event',
+        params: {
+          'level1': {
+            'level2': {
+              'level3': {
+                'level4': {'value': 'deep'},
+              },
+            },
+          },
+        },
+      );
 
       final params = receiver.receivedParams[0];
       expect(params['level1']['level2']['level3']['level4']['value'], 'deep');

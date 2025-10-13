@@ -1,4 +1,4 @@
-import 'package:beacon/beacon_receiver.dart';
+import 'package:beacon_core/beacon_receiver.dart';
 import 'package:mixpanel_flutter/mixpanel_flutter.dart';
 
 /// A Beacon receiver that forwards events to Mixpanel.
@@ -23,10 +23,7 @@ class MixpanelReceiver implements BeaconReceiver {
   ///
   /// [mixpanel] is the initialized Mixpanel instance.
   /// [defaultParams] are optional parameters that will be merged with every event.
-  MixpanelReceiver({
-    required this.mixpanel,
-    this.defaultParams,
-  });
+  MixpanelReceiver({required this.mixpanel, this.defaultParams});
 
   @override
   void initialize() {
@@ -53,10 +50,7 @@ class MixpanelReceiver implements BeaconReceiver {
   void onEvent(String eventName, Map<String, dynamic> params) {
     try {
       // Merge default params with event params (event params take precedence)
-      final mergedParams = {
-        ...?defaultParams,
-        ...params,
-      };
+      final mergedParams = {...?defaultParams, ...params};
 
       // Track the event with Mixpanel
       mixpanel.track(eventName, properties: mergedParams);

@@ -1,6 +1,6 @@
 import 'package:amplitude_flutter/amplitude.dart';
 import 'package:amplitude_flutter/events/base_event.dart';
-import 'package:beacon/beacon_receiver.dart';
+import 'package:beacon_core/beacon_receiver.dart';
 
 /// A Beacon receiver that forwards events to Amplitude.
 ///
@@ -25,10 +25,7 @@ class AmplitudeReceiver implements BeaconReceiver {
   ///
   /// [amplitude] is the initialized Amplitude instance.
   /// [defaultParams] are optional parameters that will be merged with every event.
-  AmplitudeReceiver({
-    required this.amplitude,
-    this.defaultParams,
-  });
+  AmplitudeReceiver({required this.amplitude, this.defaultParams});
 
   @override
   void initialize() {
@@ -55,10 +52,7 @@ class AmplitudeReceiver implements BeaconReceiver {
   void onEvent(String eventName, Map<String, dynamic> params) {
     try {
       // Merge default params with event params (event params take precedence)
-      final mergedParams = {
-        ...?defaultParams,
-        ...params,
-      };
+      final mergedParams = {...?defaultParams, ...params};
 
       // Create and track the event with Amplitude
       final event = BaseEvent(eventName, eventProperties: mergedParams);

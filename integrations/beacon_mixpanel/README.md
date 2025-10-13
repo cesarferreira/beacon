@@ -32,7 +32,7 @@ final mixpanel = await Mixpanel.init(
 Create a `MixpanelReceiver` and attach it to Beacon:
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 import 'package:beacon_mixpanel/beacon_mixpanel.dart';
 
 final receiver = MixpanelReceiver(mixpanel: mixpanel);

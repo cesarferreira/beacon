@@ -31,11 +31,11 @@ A lightweight and extensible Flutter library for managing and logging analytics 
 
 ### Installation
 
-Add `beacon` to your `pubspec.yaml` file:
+Add `beacon_core` to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  beacon: ^1.0.0
+  beacon_core: ^1.0.0
 ```
 
 Then, fetch the package:
@@ -51,7 +51,7 @@ flutter pub get
 ### Step 1: Import Beacon
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 ```
 
 ### Step 2: Register Analytics Receivers

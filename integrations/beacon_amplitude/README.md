@@ -31,7 +31,7 @@ await amplitude.isBuilt;
 Create an `AmplitudeReceiver` and attach it to Beacon:
 
 ```dart
-import 'package:beacon/beacon.dart';
+import 'package:beacon_core/beacon.dart';
 import 'package:beacon_amplitude/beacon_amplitude.dart';
 
 final receiver = AmplitudeReceiver(amplitude: amplitude);
