@@ -12,8 +12,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  beacon:
-    path: ../../packages/core
+  beacon: ^0.0.1
   amplitude_flutter: ^4.2.0
 
 dev_dependencies:
